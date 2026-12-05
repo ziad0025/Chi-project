@@ -156,7 +156,7 @@ return [
     'active_in_system' => '↑ Active in system',
     'available_for_students' => 'Available for students',
     'registered_in_system' => '↑ Registered in system',
-    'system_statistics' => 'General System Statistics',
+    'system_statistics' => 'System Statistics',
     'courses_distribution' => 'Courses Status Distribution',
     'latest_courses' => 'Latest Added Courses',
     'show_all' => 'Show All',

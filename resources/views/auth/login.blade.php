@@ -51,7 +51,7 @@
             </button>
         </div>
 
-        <!-- Google Button (شكلي فقط للمشروع الجامعي) -->
+        <!-- Google Button  -->
         <div class="mt-3">
             <button type="button" class="w-full flex justify-center items-center py-3 px-4 border border-gray-300 rounded-xl shadow-sm text-sm font-bold text-gray-700 bg-white hover:bg-gray-50 focus:outline-none transition-all">
                 <svg class="h-5 w-5 mr-2" viewBox="0 0 24 24">

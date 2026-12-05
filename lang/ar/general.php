@@ -164,7 +164,7 @@ return [
     'active_in_system' => '↑ فعال في النظام',
     'available_for_students' => 'متاحة للطلاب',
     'registered_in_system' => '↑ مسجلين بالسيستم',
-    'system_statistics' => 'إحصائيات النظام العامة',
+    'system_statistics' => 'إحصائيات النظام',
     'courses_distribution' => 'توزيع حالة الكورسات',
     'latest_courses' => 'أحدث الكورسات المضافة',
     'show_all' => 'عرض الكل',
