@@ -1,41 +1,14 @@
 FROM php:8.2-cli
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    git \
-    curl \
-    libpng-dev \
-    libonig-dev \
-    libxml2-dev \
-    libzip-dev \
-    zip \
-    unzip
-
-# Clear cache
+RUN apt-get update && apt-get install -y git curl libpng-dev libonig-dev libxml2-dev libzip-dev libsqlite3-dev zip unzip
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
-
-# Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip
-
-# Get latest Composer
+RUN docker-php-ext-install pdo_mysql pdo_sqlite mbstring exif pcntl bcmath gd zip
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
-
-# Set working directory
 WORKDIR /var/www/html
-
-# Copy existing application directory
 COPY . /var/www/html
-
-# Install composer dependencies
 RUN composer install --no-dev --optimize-autoloader --no-interaction
-
-# Set permissions for storage and bootstrap/cache
-RUN chmod -R 777 storage bootstrap/cache
-
-# Expose port
+RUN mkdir -p database && touch database/database.sqlite
+RUN chmod -R 777 storage bootstrap/cache database
 ENV PORT=8080
 EXPOSE 8080
-
-# Start Laravel development server bound to 0.0.0.0 and $PORT
-CMD php artisan config:clear && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
-
+CMD php artisan config:clear && touch database/database.sqlite && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
