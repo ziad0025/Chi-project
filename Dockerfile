@@ -19,4 +19,4 @@ RUN chmod -R 777 storage bootstrap/cache database
 ENV PORT=8080
 EXPOSE 8080
 
-CMD php artisan config:clear && touch database/database.sqlite && php artisan migrate --force --seed && php artisan serve --host=0.0.0.0 --port=
+CMD php artisan config:clear && php artisan migrate --force --seed && php -S 0.0.0.0: -t public
