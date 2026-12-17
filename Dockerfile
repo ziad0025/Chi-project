@@ -17,4 +17,4 @@ RUN chmod -R 777 storage bootstrap/cache database
 ENV PORT=8080
 EXPOSE 8080
 
-CMD php artisan config:clear && php artisan migrate --force && php -S 0.0.0.0: -t public
+CMD php artisan config:clear && php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=
